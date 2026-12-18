@@ -1,3 +1,4 @@
 import Hodge.PureHodgeStructure
 import Hodge.HardLefschetzSL2
 import Hodge.WeilMumfordObstruction
+import Hodge.OG10Lattice
