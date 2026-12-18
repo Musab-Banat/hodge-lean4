@@ -67,7 +67,7 @@ theorem Λ_Lpow_on_grade (M : LefschetzModule K n) (r : ℕ) :
   induction r with
   | zero =>
     intro k x hx
-    simp only [Lpow_succ, Lpow_zero, Nat.cast_zero, sub_zero, Nat.cast_one, one_mul]
+    simp only [Lpow_succ, Lpow_zero, Nat.cast_zero, sub_zero]
     have hcomm : M.L (M.Λ x) - M.Λ (M.L x) = M.H x := M.comm_L_Λ x
     have hH : M.H x = ((k : K) - (n : K)) • x := M.H_on_grade k x hx
     have h1 : M.Λ (M.L x) = M.L (M.Λ x) - M.H x := by
@@ -75,6 +75,8 @@ theorem Λ_Lpow_on_grade (M : LefschetzModule K n) (r : ℕ) :
       abel
     rw [h1, hH, sub_eq_add_neg, ← neg_smul]
     congr 1
+    congr 1
+    push_cast
     ring
   | succ r ih =>
     intro k x hx
@@ -89,12 +91,11 @@ theorem Λ_Lpow_on_grade (M : LefschetzModule K n) (r : ℕ) :
         (((k + 2 * (r + 1) : ℕ) : K) - (n : K)) • M.Lpow (r + 1) x :=
       M.H_on_grade _ _ hdeg
     rw [Lpow_succ, hstep, ih k x hx, map_add, map_smul, hH]
-    rw [sub_eq_add_neg, add_assoc, ← neg_smul, ← add_smul]
+    rw [sub_eq_add_neg, add_assoc, ← neg_smul, ← Lpow_succ, ← add_smul]
     congr 1
-    · rfl
-    · congr 1
-      push_cast
-      ring
+    congr 1
+    push_cast
+    ring
 
 theorem Λ_Lpow_of_primitive (M : LefschetzModule K n) (r k : ℕ) {x : M.V}
     (hx : x ∈ M.primitiveSubspace k) :
@@ -118,10 +119,12 @@ theorem Lpow_injective_on_primitive (M : LefschetzModule K n) {k : ℕ} (hk : k 
     have hcoeff_ne : (((r + 1 : ℕ) : K) * ((n : K) - (k : K) - (r : K))) ≠ 0 := by
       apply mul_ne_zero
       · exact Nat.cast_ne_zero.mpr (Nat.succ_ne_zero r)
-      · have hlt : k + r < n := by omega
-        have hltK : ((k + r : ℕ) : K) < (n : K) := Nat.cast_lt.mpr hlt
-        push_cast at hltK
-        linarith
+      · intro hzero
+        have hcast : ((k + r : ℕ) : K) = (n : K) := by
+          push_cast
+          linear_combination -hzero
+        have hnat : k + r = n := Nat.cast_injective hcast
+        omega
     have hprev : M.Lpow r x = 0 := (smul_eq_zero.mp hΛ0).resolve_left hcoeff_ne
     exact ih (by omega) hx hprev
 
