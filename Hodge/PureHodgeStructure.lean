@@ -66,19 +66,22 @@ def hodgeClasses {k : ℤ} (H : PureHodgeStructure (2 * k)) : Set H.V :=
 
 theorem zero_mem_hodgeClasses {k : ℤ} (H : PureHodgeStructure (2 * k)) :
     (0 : H.V) ∈ H.hodgeClasses := by
-  simp only [hodgeClasses, Set.mem_setOf_eq, map_zero]
+  change H.embed 0 ∈ H.comp k k
+  rw [map_zero]
   exact Submodule.zero_mem _
 
 theorem add_mem_hodgeClasses {k : ℤ} (H : PureHodgeStructure (2 * k)) {u v : H.V}
     (hu : u ∈ H.hodgeClasses) (hv : v ∈ H.hodgeClasses) :
     u + v ∈ H.hodgeClasses := by
-  simp only [hodgeClasses, Set.mem_setOf_eq, map_add]
+  change H.embed (u + v) ∈ H.comp k k
+  rw [map_add]
   exact Submodule.add_mem _ hu hv
 
 theorem neg_mem_hodgeClasses {k : ℤ} (H : PureHodgeStructure (2 * k)) {v : H.V}
     (hv : v ∈ H.hodgeClasses) :
     -v ∈ H.hodgeClasses := by
-  simp only [hodgeClasses, Set.mem_setOf_eq, map_neg]
+  change H.embed (-v) ∈ H.comp k k
+  rw [map_neg]
   exact Submodule.neg_mem _ hv
 
 theorem conj_embed_eq_of_hodgeClass {k : ℤ} (H : PureHodgeStructure (2 * k)) {v : H.V}
@@ -124,7 +127,8 @@ noncomputable def tate (k : ℤ) : PureHodgeStructure (-2 * k) where
     by_cases h : p = -k
     · subst h
       have hsub : -2 * k - -k = -k := by ring
-      simp [hsub]
+      rw [hsub]
+      simp
     · simp [h]
   proj_eq_self := fun p x hx => by
     by_cases h : p = -k
@@ -144,7 +148,8 @@ noncomputable def tate (k : ℤ) : PureHodgeStructure (-2 * k) where
 
 theorem mem_hodgeClasses_tate (k : ℤ) (q : ℚ) :
     ((q : ℂ)) ∈ (tate k).comp (-k) (-k) := by
-  simp [tate]
+  change ((q : ℂ)) ∈ if -k = -k ∧ -k = -k then (⊤ : Submodule ℂ ℂ) else ⊥
+  simp
 
 end PureHodgeStructure
 
