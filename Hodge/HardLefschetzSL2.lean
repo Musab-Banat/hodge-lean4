@@ -91,7 +91,7 @@ theorem Λ_Lpow_on_grade (M : LefschetzModule K n) (r : ℕ) :
         (((k + 2 * (r + 1) : ℕ) : K) - (n : K)) • M.Lpow (r + 1) x :=
       M.H_on_grade _ _ hdeg
     rw [Lpow_succ, hstep, ih k x hx, map_add, map_smul, hH]
-    rw [sub_eq_add_neg, add_assoc, ← neg_smul, ← Lpow_succ, ← add_smul]
+    rw [sub_eq_add_neg, add_assoc, ← neg_smul, ← Lpow_succ, ← Lpow_succ, ← add_smul]
     congr 1
     congr 1
     push_cast
