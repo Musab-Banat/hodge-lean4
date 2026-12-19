@@ -220,7 +220,7 @@ theorem Dk_mul_inv (k : ℚ) (hk : k ≠ 0) (p : Q.Ext) :
     Q.Dk k (Q.DkInv k p) = p := by
   rcases p with ⟨a, b, v⟩
   simp only [Dk, swapU2, negReflUk, DkInv, neg_neg, Prod.mk.injEq, and_true]
-  constructor <;> (field_simp [hk]; ring)
+  constructor <;> field_simp [hk]
 
 /-- Any positive rational scaling `T_{a/b}` is realized as `D_{m a} ∘ D_{m b}⁻¹`,
 allowing `m a, m b > N` to exceed any MBM bound `N`. -/
@@ -228,7 +228,7 @@ theorem Tr_from_large_Dk (a b m : ℚ) (ha : a ≠ 0) (hb : b ≠ 0) (hm : m ≠
     Q.Dk (m * a) (Q.DkInv (m * b) p) = Q.Tr (a / b) p := by
   rcases p with ⟨x, y, v⟩
   simp only [Dk, swapU2, negReflUk, DkInv, Tr, neg_neg, Prod.mk.injEq, and_true]
-  constructor <;> (field_simp [ha, hb, hm]; ring)
+  constructor <;> field_simp [ha, hb, hm]
 
 /-- Every Eichler transvection `E(γ₂, w)` is an isometry of `U₂ ⊕ V`. -/
 theorem eichler_isometry (w : Q.V) (p : Q.Ext) :
@@ -249,7 +249,6 @@ theorem Tr_conj_eichler (r : ℚ) (hr : r ≠ 0) (w : Q.V) (p : Q.Ext) :
   refine ⟨?_, ?_, ?_⟩
   · simp only [Q.B_smul_left, Q.B_smul_right]
     field_simp [hr]
-    ring
   · field_simp [hr]
   · rw [smul_smul, div_inv_eq_mul]
 
@@ -260,7 +259,7 @@ theorem Tr_eq_comp_refls (r : ℚ) (hr : r ≠ 0) (p : Q.Ext) :
     Q.reflUk 1 (Q.reflUk r p) = Q.Tr r p := by
   rcases p with ⟨a, b, v⟩
   simp only [reflUk, Tr, Prod.mk.injEq, and_true]
-  constructor <;> (field_simp [hr]; ring)
+  constructor <;> field_simp [hr]
 
 end RatQuadSpace
 
@@ -317,6 +316,7 @@ theorem refl_uk_action_on_V2w2_so24 :
     let dPlus  := Nat.choose 254 2 + Nat.choose 24 2 - Nat.choose 23 4 - (Nat.choose 24 2 + 1)
     let dMinus := 253 * 23 - Nat.choose 23 3 - 23
     dPlus = 23275 ∧ dMinus = 4025 ∧ dPlus + dMinus = 27300 ∧ dPlus - dMinus = 19250 := by
+  simp only [Nat.choose_two_right]
   decide
 
 end OG10Lattice
