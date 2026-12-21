@@ -1,6 +1,6 @@
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Complex.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.Tactic
 
 /-!
@@ -67,18 +67,24 @@ theorem llv_dim_eq_grading (b2 : ℕ) : llvDim b2 = soDim b2 + 2 * b2 + 1 := by
     rfl
   | succ k =>
     have h1 : 2 * llvDim (k + 1) = (k + 3) * (k + 2) := by
-      have h0 := two_mul_soDim (k + 3)
-      simpa [llvDim] using h0
+      have h0 := two_mul_soDim (k + 1 + 2)
+      have hsub : k + 1 + 2 - 1 = k + 2 := by omega
+      have hadd : k + 1 + 2 = k + 3 := by omega
+      rw [llvDim, h0, hsub, hadd]
     have h2 : 2 * soDim (k + 1) = (k + 1) * k := by
-      simpa using two_mul_soDim (k + 1)
+      have h0 := two_mul_soDim (k + 1)
+      have hsub : k + 1 - 1 = k := by omega
+      rw [h0, hsub]
     have hmul : (k + 3) * (k + 2) = (k + 1) * k + 4 * (k + 1) + 2 := by
       ring
     omega
 
 /-- For any hyper-Kähler manifold with `b2 ≥ 3`, the LLV algebra has dimension at least `10`. -/
 theorem llv_dim_ge_ten {b2 : ℕ} (h : b2 ≥ 3) : 10 ≤ llvDim b2 := by
+  have h0 := two_mul_soDim (b2 + 2)
+  have hsub : b2 + 2 - 1 = b2 + 1 := by omega
   have h1 : 2 * llvDim b2 = (b2 + 2) * (b2 + 1) := by
-    simpa [llvDim] using two_mul_soDim (b2 + 2)
+    rw [llvDim, h0, hsub]
   have hmul : 20 ≤ (b2 + 2) * (b2 + 1) :=
     Nat.mul_le_mul (by omega) (by omega)
   omega
@@ -97,7 +103,7 @@ theorem weil_dim_eq_deg (degK rankK : ℕ) : weilDim degK rankK = degK := by
 /-- For a quadratic field `K` (`[K : ℚ] = 2`) and a rank-4 representation,
 the Weil subspace satisfies `dim_ℚ W_K = 2`. -/
 theorem weil_dim_rank4 : weilDim 2 4 = 2 := by
-  simp [weilDim]
+  decide
 
 /-- Tower-law version of the Weil subspace dimension theorem:
 if `[K : ℚ] = 2` and `dim_K W = 1`, then `dim_ℚ W = 2`. -/
