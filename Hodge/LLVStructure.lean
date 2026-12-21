@@ -3,6 +3,8 @@ import Mathlib.Data.Nat.Parity
 import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Tactic
 
 /-!
@@ -69,8 +71,8 @@ theorem llv_dim_eq_grading (b2 : ℕ) : llvDim b2 = soDim b2 + 2 * b2 + 1 := by
     rfl
   | succ k =>
     have h1 : 2 * llvDim (k + 1) = (k + 3) * (k + 2) := by
-      have := two_mul_soDim (k + 3)
-      simpa [llvDim] using this
+      have h0 := two_mul_soDim (k + 3)
+      simpa [llvDim] using h0
     have h2 : 2 * soDim (k + 1) = (k + 1) * k := by
       simpa using two_mul_soDim (k + 1)
     have hmul : (k + 3) * (k + 2) = (k + 1) * k + 4 * (k + 1) + 2 := by
@@ -87,7 +89,8 @@ theorem llv_dim_ge_ten {b2 : ℕ} (h : b2 ≥ 3) : 10 ≤ llvDim b2 := by
 
 /-- Strict positivity of the LLV algebra dimension when `b2 ≥ 3`. -/
 theorem llv_dim_pos {b2 : ℕ} (h : b2 ≥ 3) : 0 < llvDim b2 := by
-  exact lt_of_lt_of_le (by decide : 0 < 10) (llv_dim_ge_ten h)
+  have h10 := llv_dim_ge_ten h
+  omega
 
 /-! ### 3. Weil subspace dimension theorem and Hodge-type parity checks -/
 
@@ -110,7 +113,8 @@ theorem finrank_weil_subspace
     (hK : Module.finrank ℚ K = 2)
     (hW : Module.finrank K W = 1) :
     Module.finrank ℚ W = 2 := by
-  rw [← Module.finrank_mul_finrank ℚ K W, hK, hW]; rfl
+  rw [← Module.finrank_mul_finrank ℚ K W, hK, hW]
+  rfl
 
 /-- Every pure `(p, p)` Hodge class has even total weight `p + p`. -/
 theorem hodge_weight_even (p : ℕ) : Even (p + p) :=
