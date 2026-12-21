@@ -1,7 +1,13 @@
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Parity
+import Mathlib.Data.Rat.Defs
+import Mathlib.Algebra.Field.Rat
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.Tactic
+
 /-!
 # LLVStructure — Elementary Algebraic Blueprint
 
-STATUS: UNCOMPILED (Blueprint only — NOT checked by Lean compiler)
 Target toolchain: Lean 4.36.0 + Mathlib
 
 Covers:
@@ -10,11 +16,6 @@ Covers:
 3. Weil subspace dimension theorem (`dim_ℚ W_K = 2`) for rank-4 representations
    over an imaginary quadratic field `K`, plus Hodge-type parity checks.
 -/
-
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Parity
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Tactic.Ring
 
 namespace LLVStructure
 
@@ -36,7 +37,13 @@ def weilDim (degK rankK : ℕ) : ℕ :=
 
 /-- `m * (m - 1)` is divisible by `2` for every natural number `m`. -/
 theorem two_dvd_mul_pred (m : ℕ) : 2 ∣ m * (m - 1) := by
-  exact (Nat.even_mul_pred_self m).two_dvd
+  rcases Nat.even_or_odd m with ⟨k, rfl⟩ | ⟨k, rfl⟩
+  · refine ⟨k * (k + k - 1), ?_⟩
+    ring
+  · refine ⟨(2 * k + 1) * k, ?_⟩
+    have hsub : 2 * k + 1 - 1 = 2 * k := by omega
+    rw [hsub]
+    ring
 
 /-- Identity relating the `so(m)` dimension formula to the binomial coefficient `C(m, 2)`. -/
 theorem so_dim_eq (m : ℕ) : m * (m - 1) / 2 = Nat.choose m 2 := by
@@ -57,24 +64,26 @@ theorem llv_dim_eq_choose (b2 : ℕ) : llvDim b2 = Nat.choose (b2 + 2) 2 := by
 /-- `sl₂`-grading dimension identity:
 `dim g(X) = dim so(b2) + b2 (Lefschetz) + b2 (dual Lefschetz) + 1 (grading element)`. -/
 theorem llv_dim_eq_grading (b2 : ℕ) : llvDim b2 = soDim b2 + 2 * b2 + 1 := by
-  have h1 : 2 * llvDim b2 = (b2 + 2) * (b2 + 1) := by
-    simpa [llvDim] using two_mul_soDim (b2 + 2)
-  have h2 : 2 * soDim b2 = b2 * (b2 - 1) := two_mul_soDim b2
   cases b2 with
   | zero =>
-    simp [llvDim, soDim]
+    rfl
   | succ k =>
+    have h1 : 2 * llvDim (k + 1) = (k + 3) * (k + 2) := by
+      have := two_mul_soDim (k + 3)
+      simpa [llvDim] using this
+    have h2 : 2 * soDim (k + 1) = (k + 1) * k := by
+      simpa using two_mul_soDim (k + 1)
     have hmul : (k + 3) * (k + 2) = (k + 1) * k + 4 * (k + 1) + 2 := by
       ring
-    have h2' : 2 * soDim (k + 1) = (k + 1) * k := by
-      simpa using h2
     omega
 
 /-- For any hyper-Kähler manifold with `b2 ≥ 3`, the LLV algebra has dimension at least `10`. -/
 theorem llv_dim_ge_ten {b2 : ℕ} (h : b2 ≥ 3) : 10 ≤ llvDim b2 := by
+  have h1 : 2 * llvDim b2 = (b2 + 2) * (b2 + 1) := by
+    simpa [llvDim] using two_mul_soDim (b2 + 2)
   have hmul : 20 ≤ (b2 + 2) * (b2 + 1) :=
     Nat.mul_le_mul (by omega) (by omega)
-  simpa [llvDim, soDim] using Nat.div_le_div_right hmul
+  omega
 
 /-- Strict positivity of the LLV algebra dimension when `b2 ≥ 3`. -/
 theorem llv_dim_pos {b2 : ℕ} (h : b2 ≥ 3) : 0 < llvDim b2 := by
@@ -101,7 +110,7 @@ theorem finrank_weil_subspace
     (hK : Module.finrank ℚ K = 2)
     (hW : Module.finrank K W = 1) :
     Module.finrank ℚ W = 2 := by
-  rw [← Module.finrank_mul_finrank ℚ K W, hK, hW]
+  rw [← Module.finrank_mul_finrank ℚ K W, hK, hW]; rfl
 
 /-- Every pure `(p, p)` Hodge class has even total weight `p + p`. -/
 theorem hodge_weight_even (p : ℕ) : Even (p + p) :=
@@ -125,8 +134,6 @@ theorem weil_hodge_type_two_two {r s : ℕ} (hrs : r + s = 4) (hsym : r = s) :
   exact ⟨2, rfl⟩
 
 end LLVStructure
-
-/-! ### Axiom audit commands for local verification via `lake env lean LLVStructure.lean` -/
 
 #print axioms LLVStructure.two_dvd_mul_pred
 #print axioms LLVStructure.so_dim_eq

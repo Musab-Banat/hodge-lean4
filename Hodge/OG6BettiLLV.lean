@@ -1,7 +1,8 @@
+import Mathlib.Data.Nat.Choose.Basic
+
 /-!
 # OG6BettiLLV.lean
-STATUS: UNCOMPILED
-Toolchain target: Lean 4.36.0 / Mathlib (blueprint module — not compiled or type-checked in this session)
+Toolchain target: Lean 4.36.0 / Mathlib
 Date: 2026-12-21
 
 Exact arithmetic formalization of the GKLR21 LLV (Looijenga–Lunts–Verbitsky)
@@ -10,8 +11,6 @@ cohomology dimension decompositions for OG₆, OG₁₀, and K3^[3].
 Note: This file uses only decidable kernel checks (`decide` / `rfl`) with no
 holes, postulated facts, or unverified decision procedures.
 -/
-
-import Mathlib.Data.Nat.Choose.Basic
 
 namespace OG6BettiLLV
 
