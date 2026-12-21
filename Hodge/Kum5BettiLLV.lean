@@ -61,7 +61,7 @@ theorem betti_odd_sum : oddSum betti = 3456 := by rfl
 
 /-- Parity split: 6048 + 3456 = 9504. -/
 theorem betti_parity_split : evenSum betti + oddSum betti = sumNat betti := by
-  omega
+  rfl
 
 /-- Alternating sum equals Euler characteristic 2592. -/
 theorem betti_alt_sum : altSum betti = 2592 := by rfl
@@ -132,7 +132,7 @@ theorem total_jordan_J4_factorization :
 theorem jordan_matches_betti :
     sumNat chiJordanTerms = evenSum betti - oddSum betti ∧
     sumNat totalJordanTerms = sumNat betti := by
-  omega
+  decide
 
 /-- Even B_4 = so(9) LLV irreducible representation dimension terms. -/
 def evenLLVTerms : List Nat :=
@@ -157,12 +157,12 @@ theorem odd_spin_llv_matches_betti : sumNat oddSpinLLVTerms = oddSum betti := by
 /-- Combined even + odd spin LLV dimensions equal total cohomology 9504. -/
 theorem total_llv_matches_betti :
     sumNat evenLLVTerms + sumNat oddSpinLLVTerms = sumNat betti := by
-  omega
+  rfl
 
 /-- Difference between even and odd spin LLV dimensions equals Euler characteristic 2592. -/
 theorem llv_euler_char :
     sumNat evenLLVTerms - sumNat oddSpinLLVTerms = 2592 := by
-  omega
+  rfl
 
 end Kum5BettiLLV
 
