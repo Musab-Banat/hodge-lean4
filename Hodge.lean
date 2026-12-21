@@ -5,3 +5,5 @@ import Hodge.OG10Lattice
 import Hodge.LLVStructure
 import Hodge.OG6BettiLLV
 import Hodge.OG10BettiLLV
+import Hodge.Kum5BettiLLV
+import Hodge.OG6D5LLV
