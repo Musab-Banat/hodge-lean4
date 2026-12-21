@@ -1,10 +1,6 @@
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Parity
-import Mathlib.Data.Rat.Defs
-import Mathlib.Algebra.Field.Rat
+import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Tactic
 
 /-!
