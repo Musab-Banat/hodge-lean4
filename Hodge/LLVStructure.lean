@@ -76,12 +76,13 @@ theorem llv_dim_eq_grading (b2 : ℕ) : llvDim b2 = soDim b2 + 2 * b2 + 1 := by
 
 /-- For any hyper-Kähler manifold with `b2 ≥ 3`, the LLV algebra has dimension at least `10`. -/
 theorem llv_dim_ge_ten {b2 : ℕ} (h : b2 ≥ 3) : 10 ≤ llvDim b2 := by
-  have h0 := two_mul_soDim (b2 + 2)
-  have hsub : b2 + 2 - 1 = b2 + 1 := by omega
   have h1 : 2 * llvDim b2 = (b2 + 2) * (b2 + 1) := by
+    have h0 := two_mul_soDim (b2 + 2)
+    have hsub : b2 + 2 - 1 = b2 + 1 := by omega
     rw [llvDim, h0, hsub]
-  have hmul : 20 ≤ (b2 + 2) * (b2 + 1) :=
-    Nat.mul_le_mul (by omega) (by omega)
+  have h5 : 5 ≤ b2 + 2 := by omega
+  have h4 : 4 ≤ b2 + 1 := by omega
+  have hmul : 5 * 4 ≤ (b2 + 2) * (b2 + 1) := Nat.mul_le_mul h5 h4
   omega
 
 /-- Strict positivity of the LLV algebra dimension when `b2 ≥ 3`. -/
