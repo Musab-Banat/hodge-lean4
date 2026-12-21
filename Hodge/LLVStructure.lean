@@ -116,7 +116,6 @@ theorem finrank_weil_subspace
     (hW : Module.finrank K W = 1) :
     Module.finrank ℚ W = 2 := by
   rw [← Module.finrank_mul_finrank ℚ K W, hK, hW]
-  rfl
 
 /-- Every pure `(p, p)` Hodge class has even total weight `p + p`. -/
 theorem hodge_weight_even (p : ℕ) : Even (p + p) :=
