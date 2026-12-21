@@ -7,3 +7,5 @@ import Hodge.OG6BettiLLV
 import Hodge.OG10BettiLLV
 import Hodge.Kum5BettiLLV
 import Hodge.OG6D5LLV
+import Hodge.K3Hilb6BettiLLV
+import Hodge.Kum6BettiLLV
