@@ -1,5 +1,4 @@
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Complex.Basic
 import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.Tactic
 
@@ -36,28 +35,24 @@ def weilDim (degK rankK : ℕ) : ℕ :=
 /-- `m * (m - 1)` is divisible by `2` for every natural number `m`. -/
 theorem two_dvd_mul_pred (m : ℕ) : 2 ∣ m * (m - 1) := by
   rcases Nat.even_or_odd m with ⟨k, rfl⟩ | ⟨k, rfl⟩
-  · refine ⟨k * (k + k - 1), ?_⟩
-    ring
-  · refine ⟨(2 * k + 1) * k, ?_⟩
-    have hsub : 2 * k + 1 - 1 = 2 * k := by omega
-    rw [hsub]
-    ring
+  · exact ⟨k * (k + k - 1), by ring⟩
+  · exact ⟨(2 * k + 1) * k, by
+      rw [Nat.add_sub_cancel]
+      ring⟩
 
 /-- Identity relating the `so(m)` dimension formula to the binomial coefficient `C(m, 2)`. -/
-theorem so_dim_eq (m : ℕ) : m * (m - 1) / 2 = Nat.choose m 2 := by
-  exact (Nat.choose_two_right m).symm
+theorem so_dim_eq (m : ℕ) : m * (m - 1) / 2 = Nat.choose m 2 :=
+  (Nat.choose_two_right m).symm
 
 /-- Twice `soDim m` recovers `m * (m - 1)` exactly (no truncation loss). -/
-theorem two_mul_soDim (m : ℕ) : 2 * soDim m = m * (m - 1) := by
-  unfold soDim
-  exact Nat.mul_div_cancel' (two_dvd_mul_pred m)
+theorem two_mul_soDim (m : ℕ) : 2 * soDim m = m * (m - 1) :=
+  Nat.mul_div_cancel' (two_dvd_mul_pred m)
 
 /-! ### 2. LLV dimension decomposition and positivity for `b2 ≥ 3` -/
 
 /-- The LLV algebra dimension equals `C(b2 + 2, 2)`. -/
-theorem llv_dim_eq_choose (b2 : ℕ) : llvDim b2 = Nat.choose (b2 + 2) 2 := by
-  unfold llvDim soDim
-  exact so_dim_eq (b2 + 2)
+theorem llv_dim_eq_choose (b2 : ℕ) : llvDim b2 = Nat.choose (b2 + 2) 2 :=
+  so_dim_eq (b2 + 2)
 
 /-- `sl₂`-grading dimension identity:
 `dim g(X) = dim so(b2) + b2 (Lefschetz) + b2 (dual Lefschetz) + 1 (grading element)`. -/
@@ -98,12 +93,13 @@ theorem llv_dim_pos {b2 : ℕ} (h : b2 ≥ 3) : 0 < llvDim b2 := by
 
 /-- General combinatorial dimension of the Weil top exterior line `⋀^r_K V` over `ℚ`. -/
 theorem weil_dim_eq_deg (degK rankK : ℕ) : weilDim degK rankK = degK := by
-  simp [weilDim]
+  unfold weilDim
+  rw [Nat.choose_self, Nat.mul_one]
 
 /-- For a quadratic field `K` (`[K : ℚ] = 2`) and a rank-4 representation,
 the Weil subspace satisfies `dim_ℚ W_K = 2`. -/
-theorem weil_dim_rank4 : weilDim 2 4 = 2 := by
-  decide
+theorem weil_dim_rank4 : weilDim 2 4 = 2 :=
+  weil_dim_eq_deg 2 4
 
 /-- Tower-law version of the Weil subspace dimension theorem:
 if `[K : ℚ] = 2` and `dim_K W = 1`, then `dim_ℚ W = 2`. -/
@@ -115,7 +111,11 @@ theorem finrank_weil_subspace
     (hK : Module.finrank ℚ K = 2)
     (hW : Module.finrank K W = 1) :
     Module.finrank ℚ W = 2 := by
-  rw [← Module.finrank_mul_finrank ℚ K W, hK, hW]
+  calc
+    Module.finrank ℚ W = Module.finrank ℚ K * Module.finrank K W :=
+      (Module.finrank_mul_finrank ℚ K W).symm
+    _ = 2 * 1 := by rw [hK, hW]
+    _ = 2 := rfl
 
 /-- Every pure `(p, p)` Hodge class has even total weight `p + p`. -/
 theorem hodge_weight_even (p : ℕ) : Even (p + p) :=
