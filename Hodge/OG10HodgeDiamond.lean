@@ -2,9 +2,12 @@
   OG10HodgeDiamond.lean
   STATUS: UNCOMPILED (no lean/lake/elan toolchain installed in sandbox)
   Target: Lean 4.36.0 pure core (no Mathlib imports, 0 sorry, 0 custom axioms).
-  Verifies exact degree-by-degree LLV branching D_13 = so(26) -> gl(1) + D_12 = so(24)
-  of H*(OG_10, Q) = V_(5) + V_(2,2) matching b_{2k}(OG_10) for all 2k = 0..20,
+  Scope note (Red-Team clarification): This module verifies the even Betti numbers
+  b_{2k}(OG_10) (2k = 0..20) and the exact degree-by-degree LLV branching
+  D_13 = so(26) -> gl(1) + D_12 = so(24) of H*(OG_10, Q) = V_(5) + V_(2,2),
   together with Poincaré duality, Hard Lefschetz monotonicity, and Euler characteristic.
+  It does NOT verify individual Hodge numbers h^{p,q}(OG_10); the module name
+  `OG10HodgeDiamond` is kept unchanged for import compatibility with `Hodge.lean`.
 -/
 
 namespace OG10HodgeDiamond

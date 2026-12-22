@@ -13,17 +13,18 @@ namespace KummerB4LLV
 /-- Exact B_4 = so(9) Weyl dimension formula in doubled orthogonal coordinates
     `L_i = 2 * lambda_i` (all even for tensor reps, all odd for spin reps).
     Denominator = (7*5*3*1) * prod_{i<j}(r_i^2 - r_j^2) = 105 * 141557760 = 14863564800. -/
-def weylDimB4 (L1 L2 L3 L4 : Nat) : Nat :=
+def weylNumB4 (L1 L2 L3 L4 : Nat) : Nat :=
   let x1 := L1 + 7
   let x2 := L2 + 5
   let x3 := L3 + 3
   let x4 := L4 + 1
-  let num :=
-    x1 * x2 * x3 * x4
-      * (x1 * x1 - x2 * x2) * (x1 * x1 - x3 * x3) * (x1 * x1 - x4 * x4)
-      * (x2 * x2 - x3 * x3) * (x2 * x2 - x4 * x4)
-      * (x3 * x3 - x4 * x4)
-  num / 14863564800
+  x1 * x2 * x3 * x4
+    * (x1 * x1 - x2 * x2) * (x1 * x1 - x3 * x3) * (x1 * x1 - x4 * x4)
+    * (x2 * x2 - x3 * x3) * (x2 * x2 - x4 * x4)
+    * (x3 * x3 - x4 * x4)
+
+def weylDimB4 (L1 L2 L3 L4 : Nat) : Nat :=
+  weylNumB4 L1 L2 L3 L4 / 14863564800
 
 /-- Entry `(2*lambda, multiplicity, expectedDim)` for B_4 LLV decompositions. -/
 structure LLVTerm where
@@ -135,5 +136,11 @@ theorem kum6_chi          :
 #print axioms kum6_betti_sum
 #print axioms kum6_poincare_sym
 #print axioms kum6_chi
+
+theorem weylDimB4_exact_div :
+    ∀ t ∈ kum5EvenLLVTerms ++ kum5OddSpinLLVTerms ++ kum6EvenLLVTerms ++ kum6OddSpinLLVTerms,
+      weylNumB4 t.L1 t.L2 t.L3 t.L4 % 14863564800 = 0 := by
+  decide
+#print axioms weylDimB4_exact_div
 
 end KummerB4LLV

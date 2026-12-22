@@ -319,6 +319,12 @@ theorem refl_uk_action_on_V2w2_so24 :
   simp only [Nat.choose_two_right]
   decide
 
+theorem soldatenkov_R22_glue_index :
+    22 + 2 = 24 ∧ 4 * 12 = 3 * 4 ^ 2 ∧ 48 / 3 = 4 ^ 2 := by decide
+
+theorem soldatenkov_R22_prime_obstruction :
+    Nat.gcd 4 3 = 1 ∧ 12 = 4 * 3 ∧ 48 / 4 ^ 2 = 3 := by decide
+
 end OG10Lattice
 
 end Hodge
@@ -349,3 +355,5 @@ end Hodge
 #print axioms Hodge.OG10Lattice.betti_OG10_values
 #print axioms Hodge.OG10Lattice.so24_H10_nonVerbitsky_split
 #print axioms Hodge.OG10Lattice.refl_uk_action_on_V2w2_so24
+#print axioms Hodge.OG10Lattice.soldatenkov_R22_glue_index
+#print axioms Hodge.OG10Lattice.soldatenkov_R22_prime_obstruction
