@@ -78,7 +78,7 @@ theorem dim_V21_eq_hook : dimHook21Traceless dimV = dimV21 := by
 
 /-- Total Betti sum from the four LLV irreducible summands: `20150 + 5175 + 324 + 1 = 25650`. -/
 theorem llv_betti_sum : dimV4 + dimV21 + dimV2 + dimV0 = totalBetti := by
-  omega
+  rfl
 
 /-- End-to-end formula identity matching the sum of `so(25)` representation dimensions to `b_*(K3^[4])`. -/
 theorem so25_llv_total_eq_betti :

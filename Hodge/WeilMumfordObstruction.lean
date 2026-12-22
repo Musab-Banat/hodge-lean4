@@ -95,3 +95,17 @@ theorem mumford_not_divisor_generated : mumfordAxADivisorRank < mumfordAxAHdg2Di
 end MumfordObstruction
 
 end Hodge
+
+-- Added in Red-Team CI #36 fix for explicit #print axioms coverage
+#print axioms Hodge.WeilObstruction.totalH4Dim_eq
+#print axioms Hodge.WeilObstruction.weilHodgeDim_eq
+#print axioms Hodge.WeilObstruction.weil_obstruction_gap
+#print axioms Hodge.WeilObstruction.weil_not_divisor_generated
+#print axioms Hodge.MumfordObstruction.mumford_A_H2_inv
+#print axioms Hodge.MumfordObstruction.mumford_A_H4_inv
+#print axioms Hodge.MumfordObstruction.mumford_A_odd_inv
+#print axioms Hodge.MumfordObstruction.wedge2_dim_decomp
+#print axioms Hodge.MumfordObstruction.mumfordAxAHdg2Dim_eq
+#print axioms Hodge.MumfordObstruction.mumfordAxADivisorRank_eq
+#print axioms Hodge.MumfordObstruction.mumford_obstruction_gap
+#print axioms Hodge.MumfordObstruction.mumford_not_divisor_generated

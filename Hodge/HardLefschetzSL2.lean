@@ -135,3 +135,13 @@ theorem hard_lefschetz_primitive_injective (M : LefschetzModule K n) {k : ℕ} (
 end LefschetzModule
 
 end Hodge
+
+-- Added in Red-Team CI #36 fix for explicit #print axioms coverage
+#print axioms Hodge.LefschetzModule.Lpow_zero
+#print axioms Hodge.LefschetzModule.Lpow_succ
+#print axioms Hodge.LefschetzModule.Lpow_maps_grade
+#print axioms Hodge.LefschetzModule.mem_primitiveSubspace
+#print axioms Hodge.LefschetzModule.Λ_Lpow_on_grade
+#print axioms Hodge.LefschetzModule.Λ_Lpow_of_primitive
+#print axioms Hodge.LefschetzModule.Lpow_injective_on_primitive
+#print axioms Hodge.LefschetzModule.hard_lefschetz_primitive_injective

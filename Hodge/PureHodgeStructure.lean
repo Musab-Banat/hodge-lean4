@@ -154,3 +154,13 @@ theorem mem_hodgeClasses_tate (k : ℤ) (q : ℚ) :
 end PureHodgeStructure
 
 end Hodge
+
+-- Added in Red-Team CI #36 fix for explicit #print axioms coverage
+#print axioms Hodge.PureHodgeStructure.mem_comp_iff_conj
+#print axioms Hodge.PureHodgeStructure.proj_eq_zero_of_mem_ne
+#print axioms Hodge.PureHodgeStructure.comp_disjoint
+#print axioms Hodge.PureHodgeStructure.zero_mem_hodgeClasses
+#print axioms Hodge.PureHodgeStructure.add_mem_hodgeClasses
+#print axioms Hodge.PureHodgeStructure.neg_mem_hodgeClasses
+#print axioms Hodge.PureHodgeStructure.conj_embed_eq_of_hodgeClass
+#print axioms Hodge.PureHodgeStructure.mem_hodgeClasses_tate

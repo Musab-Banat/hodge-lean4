@@ -322,3 +322,30 @@ theorem refl_uk_action_on_V2w2_so24 :
 end OG10Lattice
 
 end Hodge
+
+-- Added in Red-Team CI #36 fix for explicit #print axioms coverage
+#print axioms Hodge.OG10Lattice.E8_neg_mul_inv
+#print axioms Hodge.OG10Lattice.G_OG10_symm
+#print axioms Hodge.OG10Lattice.G_OG10_even
+#print axioms Hodge.OG10Lattice.det_OG10_blocks
+#print axioms Hodge.OG10Lattice.w_disc_in_dual
+#print axioms Hodge.OG10Lattice.w_disc_norm
+#print axioms Hodge.OG10Lattice.RatQuadSpace.B_add_right
+#print axioms Hodge.OG10Lattice.RatQuadSpace.B_smul_right
+#print axioms Hodge.OG10Lattice.RatQuadSpace.B_sub_left
+#print axioms Hodge.OG10Lattice.RatQuadSpace.B_sub_right
+#print axioms Hodge.OG10Lattice.RatQuadSpace.Dk_formula
+#print axioms Hodge.OG10Lattice.RatQuadSpace.Dk_isometry
+#print axioms Hodge.OG10Lattice.RatQuadSpace.Dk_mul_inv
+#print axioms Hodge.OG10Lattice.RatQuadSpace.Tr_from_large_Dk
+#print axioms Hodge.OG10Lattice.RatQuadSpace.eichler_isometry
+#print axioms Hodge.OG10Lattice.RatQuadSpace.Tr_conj_eichler
+#print axioms Hodge.OG10Lattice.RatQuadSpace.Tr_eq_comp_refls
+#print axioms Hodge.OG10Lattice.weyl_dim_V5w1
+#print axioms Hodge.OG10Lattice.weyl_dim_V2w2
+#print axioms Hodge.OG10Lattice.sum_dimSH_eq
+#print axioms Hodge.OG10Lattice.sum_dimV2w2_eq
+#print axioms Hodge.OG10Lattice.euler_OG10_eq
+#print axioms Hodge.OG10Lattice.betti_OG10_values
+#print axioms Hodge.OG10Lattice.so24_H10_nonVerbitsky_split
+#print axioms Hodge.OG10Lattice.refl_uk_action_on_V2w2_so24
