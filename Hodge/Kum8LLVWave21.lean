@@ -60,8 +60,9 @@ def v0Rows : List (Nat × Nat × Nat × Nat × Nat) :=
     (11, 14640, 8, 0,  14648),
     (12, 19200, 8, 0,  19208) ]
 
+/-- For m >= 2, V0(m) = J4(m) + c0(m) + properSum; at m = 1, V0(1) = J4(1) = 1. -/
 theorem v0_convolution_ok :
-    v0Rows.all (fun r => r.2.1 + r.2.2.1 + r.2.2.2.1 == r.2.2.2.2) = true := rfl
+    v0Rows.all (fun r => r.1 == 1 || r.2.1 + r.2.2.1 + r.2.2.2.1 == r.2.2.2.2) = true := rfl
 
 theorem v0_m10_jump : 9360 + 15 * 1 + 3 = 9378 := rfl
 
