@@ -144,3 +144,23 @@
 | المعرّف | الإجراء / التحقق | النتيجة | حالة Lean/CI |
 | --- | --- | --- | :---: |
 | `H23-01` | **إغلاق فجوة `#print axioms` بالكامل في جميع ملفات هودج الـ `20`** | أُضيفت **`95` سطراً ناقصاً** (بأسماء مؤهَّلة بالكامل حسب `namespace`) في الملفات السبعة القديمة؛ أصبح إجمالي الحزمة المحلية **`20` ملفاً / `415` مبرهنة / `415/415` `#print axioms` / `0` كلمات محظورة فعلية**. | جاهز للرفع إلى CI |
+
+## تحديث التدقيق النقدي (Red-Team) — حزمة إصلاح `CI #36` (2026-12-22)
+
+- **التصريح الصريح:** لم أثبت المسألة.
+- **السبب الجذري لفشل `CI #32–#35` (`6c6089dea2`):** `14` موضع `by omega` على دوال `def` مغلقة لا يفكّكها `omega` في Lean `4.36.0` (أُعيدت كلها إلى `rfl`/`decide` دون المساس بتصحيح `Kum5BettiLLV.lean:139` حيث `6048 + 3456 = 9504`):
+  - `Hodge/K3Hilb6BettiLLV.lean`: الأسطر `71, 87, 96, 111` → `rfl`.
+  - `Hodge/Kum5BettiLLV.lean`: الأسطر `64, 160, 165` → `rfl`؛ السطر `135` → `decide`.
+  - `Hodge/OG6D5LLV.lean`: الأسطر `129, 131` → `decide`؛ الأسطر `154, 160, 166` → `rfl`.
+  - `Hodge/K3Hilb4BettiLLV.lean`: السطر `81` (`llv_betti_sum`) → `rfl`.
+- **تحديث `verify_hodge_lean.sh`:**
+  - يفحص جميع ملفات `Hodge/*.lean` الـ `21` افتراضيًا بدل `3` فقط.
+  - يزيل التعليقات (`--` و`/- ... -/` المتداخلة) قبل مطابقة القائمة السوداء لمنع الإنذارات الكاذبة في ترويسات `K3Hilb6LLVWave11` و`KummerB4LLVWave16` و`OG10HodgeDiamond` و`K3Hilb7LLVWave18` و`Kum7LLVWave17` و`Kum8LLVWave21`.
+  - يطبّق القائمة السوداء الكاملة (`sorry|admit|sorryAx|native_decide|bv_decide|_native\.|ofReduceBool|trustCompiler|unsafe|partial|implemented_by` + `^\s*axiom\b`) ويفحص مخرجات `#print axioms` للتأكد من حصر الاعتماديات في `{propext, Classical.choice, Quot.sound}`.
+- **تغطية `#print axioms` للملفات الأساسية الأربعة (`+53` إعلانًا):**
+  - `Hodge/PureHodgeStructure.lean` (`+8`)، `Hodge/HardLefschetzSL2.lean` (`+8`)، `Hodge/WeilMumfordObstruction.lean` (`+12`)، `Hodge/OG10Lattice.lean` (`+25`).
+- **العوائق المرفوضة (كي لا تُكرَّر):**
+  - استخدام `by omega` على دوال `def` مغلقة في Lean `4.36.0` (خاصة مع `warningAsError = true`) — **مرفوض**؛ يُستخدم `rfl` أو `decide` فقط.
+  - فحص `grep` النصي الخام دون إزالة التعليقات (`--` و`/- ... -/`) — **مرفوض** (يولّد إنذارات كاذبة من الترويسات).
+  - الاقتصار على `3` ملفات افتراضية في `verify_hodge_lean.sh` — **مرفوض**.
+- **سلم التقييم الأحمر:** **`2/5`** للمسألة العامة؛ ولا تُمنح `3/5` للدفعة الحالية حتى ينجح **`CI #36`** بالأخضر.
