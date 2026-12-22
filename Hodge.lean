@@ -9,3 +9,13 @@ import Hodge.Kum5BettiLLV
 import Hodge.OG6D5LLV
 import Hodge.K3Hilb6BettiLLV
 import Hodge.Kum6BettiLLV
+import Hodge.K3Hilb4BettiLLV
+import Hodge.K3Hilb5BettiLLV
+import Hodge.K3Hilb6LLVWave11
+import Hodge.K3Hilb7LLVWave18
+import Hodge.Kum23BettiLLV
+import Hodge.Kum4BettiLLV
+import Hodge.Kum7LLVWave17
+import Hodge.Kum8LLVWave21
+import Hodge.KummerB4LLVWave16
+import Hodge.OG10HodgeDiamond
