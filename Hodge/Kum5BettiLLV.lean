@@ -61,7 +61,7 @@ theorem betti_odd_sum : oddSum betti = 3456 := by rfl
 
 /-- Parity split: 6048 + 3456 = 9504. -/
 theorem betti_parity_split : evenSum betti + oddSum betti = sumNat betti := by
-  rfl
+  omega
 
 /-- Alternating sum equals Euler characteristic 2592. -/
 theorem betti_alt_sum : altSum betti = 2592 := by rfl
@@ -132,11 +132,11 @@ theorem total_jordan_J4_factorization :
 theorem jordan_matches_betti :
     sumNat chiJordanTerms = evenSum betti - oddSum betti ∧
     sumNat totalJordanTerms = sumNat betti := by
-  decide
+  omega
 
 /-- Even B_4 = so(9) LLV irreducible representation dimension terms. -/
 def evenLLVTerms : List Nat :=
-  [1122, 910, 156, 7 * 231, 2 * 44, 11 * 36, 47 * 9, 1336 * 1]
+  [1122, 910, 594, 126, 2 * 231, 156, 16 * 44, 1 * 36, 82 * 9, 1200 * 1]
 
 /-- Even LLV decomposition sums to 6048. -/
 theorem even_llv_sum : sumNat evenLLVTerms = 6048 := by rfl
@@ -157,12 +157,12 @@ theorem odd_spin_llv_matches_betti : sumNat oddSpinLLVTerms = oddSum betti := by
 /-- Combined even + odd spin LLV dimensions equal total cohomology 9504. -/
 theorem total_llv_matches_betti :
     sumNat evenLLVTerms + sumNat oddSpinLLVTerms = sumNat betti := by
-  rfl
+  omega
 
 /-- Difference between even and odd spin LLV dimensions equals Euler characteristic 2592. -/
 theorem llv_euler_char :
     sumNat evenLLVTerms - sumNat oddSpinLLVTerms = 2592 := by
-  rfl
+  omega
 
 end Kum5BettiLLV
 
@@ -180,3 +180,16 @@ end Kum5BettiLLV
 #print axioms Kum5BettiLLV.odd_spin_llv_sum
 #print axioms Kum5BettiLLV.total_llv_matches_betti
 #print axioms Kum5BettiLLV.llv_euler_char
+
+-- Added in Wave 23 for 100% #print axioms coverage:
+#print axioms Kum5BettiLLV.betti_length
+#print axioms Kum5BettiLLV.betti_parity_split
+#print axioms Kum5BettiLLV.divisorsOf6_spec
+#print axioms Kum5BettiLLV.sigma1_6_eq
+#print axioms Kum5BettiLLV.euler_char_matches_alt_sum
+#print axioms Kum5BettiLLV.J4_values
+#print axioms Kum5BettiLLV.chi_jordan_J4_factorization
+#print axioms Kum5BettiLLV.total_jordan_J4_factorization
+#print axioms Kum5BettiLLV.jordan_matches_betti
+#print axioms Kum5BettiLLV.even_llv_matches_betti
+#print axioms Kum5BettiLLV.odd_spin_llv_matches_betti

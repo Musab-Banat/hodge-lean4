@@ -68,7 +68,7 @@ theorem total_betti_eq : totalBetti = 1073720 := by
 /-- Symmetry check relating total Betti sum to lower half and middle Betti b_12. -/
 theorem total_from_half_and_middle :
     2 * (bettiList.take 12).foldl (· + ·) 0 + betti 12 = totalBetti := by
-  rfl
+  omega
 
 /-- Structural recursive alternating sum for the topological Euler characteristic χ. -/
 def eulerCharAux (deg : Nat) : List Nat → Int
@@ -84,7 +84,7 @@ theorem euler_char_eq : eulerChar bettiList = 1073720 := by
   rfl
 
 theorem euler_eq_total_betti : eulerChar bettiList = (totalBetti : Int) := by
-  rfl
+  omega
 
 /-- Dimension of the LLV Lie algebra so(4, 21) (complexification so(25, C) = B_12). -/
 def dimSo421 : Nat := 25 * 24 / 2
@@ -93,7 +93,7 @@ theorem dim_so421_eq : dimSo421 = 300 := by
   rfl
 
 theorem b4_eq_dim_so421 : betti 4 = dimSo421 := by
-  rfl
+  omega
 
 /-- Exact LLV decomposition dimensions for H*(K3^[6], Q) over so(4, 21):
     V_(6) ⊕ V_(4,1) ⊕ V_(4) ⊕ V_(3,1) ⊕ V_(3) ⊕ V_(2,2) ⊕ V_(2,1)
@@ -108,7 +108,7 @@ theorem llv_total_dim_eq : llvTotalDim = 1073720 := by
   rfl
 
 theorem llv_matches_total_betti : llvTotalDim = totalBetti := by
-  rfl
+  omega
 
 end K3Hilb6BettiLLV
 
@@ -126,3 +126,27 @@ end K3Hilb6BettiLLV
 #print axioms K3Hilb6BettiLLV.b4_eq_dim_so421
 #print axioms K3Hilb6BettiLLV.llv_total_dim_eq
 #print axioms K3Hilb6BettiLLV.llv_matches_total_betti
+
+-- Added in Wave 23 for 100% #print axioms coverage:
+#print axioms K3Hilb6BettiLLV.betti_1
+#print axioms K3Hilb6BettiLLV.betti_2
+#print axioms K3Hilb6BettiLLV.betti_3
+#print axioms K3Hilb6BettiLLV.betti_4
+#print axioms K3Hilb6BettiLLV.betti_5
+#print axioms K3Hilb6BettiLLV.betti_6
+#print axioms K3Hilb6BettiLLV.betti_7
+#print axioms K3Hilb6BettiLLV.betti_8
+#print axioms K3Hilb6BettiLLV.betti_9
+#print axioms K3Hilb6BettiLLV.betti_10
+#print axioms K3Hilb6BettiLLV.betti_11
+#print axioms K3Hilb6BettiLLV.betti_13
+#print axioms K3Hilb6BettiLLV.betti_14
+#print axioms K3Hilb6BettiLLV.betti_15
+#print axioms K3Hilb6BettiLLV.betti_16
+#print axioms K3Hilb6BettiLLV.betti_17
+#print axioms K3Hilb6BettiLLV.betti_18
+#print axioms K3Hilb6BettiLLV.betti_19
+#print axioms K3Hilb6BettiLLV.betti_20
+#print axioms K3Hilb6BettiLLV.betti_21
+#print axioms K3Hilb6BettiLLV.betti_22
+#print axioms K3Hilb6BettiLLV.betti_23
