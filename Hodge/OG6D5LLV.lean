@@ -126,9 +126,9 @@ theorem tentative_sum_eq_597 : 210 + 126 + 126 + 135 * 1 = 597 := by omega
 
 theorem tentative_deficit_eq_1323 : 597 + 1323 = 1920 := by omega
 
-theorem tentative_ne_1920 : tentativeCandidateDim ≠ 1920 := by decide
+theorem tentative_ne_1920 : tentativeCandidateDim ≠ 1920 := by omega
 
-theorem tentative_ne_llv : tentativeCandidateDim ≠ llvTotalDim := by decide
+theorem tentative_ne_llv : tentativeCandidateDim ≠ llvTotalDim := by omega
 
 /-! ## Key Hodge numbers and row-sum checks -/
 
@@ -151,19 +151,19 @@ def h1_5 : Nat := 6
 def h0_6 : Nat := 1
 
 theorem b2_hodge_sum :
-    h2_0 + h1_1 + h0_2 = 8 := by rfl
+    h2_0 + h1_1 + h0_2 = 8 := by omega
 
 theorem b2_hodge_eq_betti :
     h2_0 + h1_1 + h0_2 = betti 2 := by rfl
 
 theorem b4_hodge_sum :
-    h4_0 + h3_1 + h2_2 + h1_3 + h0_4 = 199 := by rfl
+    h4_0 + h3_1 + h2_2 + h1_3 + h0_4 = 199 := by omega
 
 theorem b4_hodge_eq_betti :
     h4_0 + h3_1 + h2_2 + h1_3 + h0_4 = betti 4 := by rfl
 
 theorem b6_hodge_sum :
-    h6_0 + h5_1 + h4_2 + h3_3 + h4_2 + h5_1 + h6_0 = 1504 := by rfl
+    h6_0 + h5_1 + h4_2 + h3_3 + h4_2 + h5_1 + h6_0 = 1504 := by omega
 
 theorem b6_hodge_eq_betti :
     h6_0 + h5_1 + h4_2 + h3_3 + h2_4 + h1_5 + h0_6 = betti 6 := by rfl
@@ -201,3 +201,13 @@ end OG6D5LLV
 #print axioms OG6D5LLV.b6_hodge_eq_betti
 #print axioms OG6D5LLV.b6_wrong_h51_check
 #print axioms OG6D5LLV.b6_wrong_h51_ne_betti
+
+-- Added in Wave 23 for 100% #print axioms coverage:
+#print axioms OG6D5LLV.poincare_duality_0_12
+#print axioms OG6D5LLV.poincare_duality_1_11
+#print axioms OG6D5LLV.poincare_duality_2_10
+#print axioms OG6D5LLV.poincare_duality_3_9
+#print axioms OG6D5LLV.poincare_duality_4_8
+#print axioms OG6D5LLV.poincare_duality_5_7
+#print axioms OG6D5LLV.poincare_duality_6_6
+#print axioms OG6D5LLV.b2_hodge_sum

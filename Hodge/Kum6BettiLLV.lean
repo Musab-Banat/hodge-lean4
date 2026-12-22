@@ -167,3 +167,30 @@ end Kum6BettiLLV
 #print axioms Kum6BettiLLV.euler_characteristic
 #print axioms Kum6BettiLLV.euler_eq_even_minus_odd
 #print axioms Kum6BettiLLV.euler_formula_check
+
+-- Added in Wave 23 for 100% #print axioms coverage:
+#print axioms Kum6BettiLLV.b0
+#print axioms Kum6BettiLLV.b1
+#print axioms Kum6BettiLLV.b2
+#print axioms Kum6BettiLLV.b3
+#print axioms Kum6BettiLLV.b4
+#print axioms Kum6BettiLLV.b5
+#print axioms Kum6BettiLLV.b6
+#print axioms Kum6BettiLLV.b7
+#print axioms Kum6BettiLLV.b8
+#print axioms Kum6BettiLLV.b9
+#print axioms Kum6BettiLLV.b10
+#print axioms Kum6BettiLLV.b11
+#print axioms Kum6BettiLLV.b12
+#print axioms Kum6BettiLLV.b13
+#print axioms Kum6BettiLLV.b14
+#print axioms Kum6BettiLLV.b15
+#print axioms Kum6BettiLLV.b16
+#print axioms Kum6BettiLLV.b17
+#print axioms Kum6BettiLLV.b18
+#print axioms Kum6BettiLLV.b19
+#print axioms Kum6BettiLLV.b20
+#print axioms Kum6BettiLLV.b21
+#print axioms Kum6BettiLLV.b22
+#print axioms Kum6BettiLLV.b23
+#print axioms Kum6BettiLLV.b24

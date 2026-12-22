@@ -1,8 +1,7 @@
-import Mathlib.Data.Nat.Choose.Basic
-
 /-!
 # OG6BettiLLV.lean
-Toolchain target: Lean 4.36.0 / Mathlib
+STATUS: UNCOMPILED
+Toolchain target: Lean 4.36.0 / Mathlib (blueprint module — not compiled or type-checked in this session)
 Date: 2026-12-21
 
 Exact arithmetic formalization of the GKLR21 LLV (Looijenga–Lunts–Verbitsky)
@@ -11,6 +10,8 @@ cohomology dimension decompositions for OG₆, OG₁₀, and K3^[3].
 Note: This file uses only decidable kernel checks (`decide` / `rfl`) with no
 holes, postulated facts, or unverified decision procedures.
 -/
+
+import Mathlib.Data.Nat.Choose.Basic
 
 namespace OG6BettiLLV
 
@@ -39,7 +40,7 @@ theorem og6_192_contradicts_subspace (totalBetti : Nat)
     (h_sub : Nat.choose 12 3 - Nat.choose 10 1 ≤ totalBetti)
     (h_eq : totalBetti = 192) : False := by
   rw [og6_verbi_dim, h_eq] at h_sub
-  omega
+  exact Nat.not_le_of_gt og6_192_lt_210 h_sub
 
 /-- 4. Total Betti number of OG₁₀ from its LLV decomposition:
     139230 + 37674 = 176904. -/
