@@ -21,3 +21,8 @@ import Hodge.KummerB4LLVWave16
 import Hodge.OG10HodgeDiamond
 import Hodge.KumGammaNIsotypicWave30
 import Hodge.SoldatenkovR22Wave32
+import Hodge.FujikiMukaiWave39
+import Hodge.OG10BranchingD13Wave40
+import Hodge.OG6BranchingD5Wave41
+import Hodge.K3Hilb34BranchingWave42
+import Hodge.Kum23B4LLVWave46
