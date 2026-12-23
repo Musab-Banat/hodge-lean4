@@ -92,6 +92,24 @@ theorem mumford_obstruction_gap : mumfordAxAHdg2Dim - mumfordAxADivisorRank = 2 
 
 theorem mumford_not_divisor_generated : mumfordAxADivisorRank < mumfordAxAHdg2Dim := by decide
 
+
+-- Red-Team CI #46 strengthening: explicit cross-link between Weyl integral, Künneth sum, and Weil obstruction
+theorem kunneth_matches_weyl_integral :
+    eightTimesInvDimA 2 = (mumfordAxAHdg2Dim : ℤ) := by decide
+
+theorem mumford_weyl_gap_eq_2 :
+    eightTimesInvDimA 2 - (mumfordAxADivisorRank : ℤ) = 2 := by decide
+
+theorem mumford_weyl_exceeds_divisors :
+    (mumfordAxADivisorRank : ℤ) < eightTimesInvDimA 2 := by decide
+
+theorem mumford_h4_matches_h2_weyl :
+    eightTimesInvDimA 4 = eightTimesInvDimA 2 := by decide
+
+theorem weil_vs_mumford_nondivisor_gap :
+    WeilObstruction.weilHodgeDim - WeilObstruction.divisorGeneratedDim =
+      Int.toNat (eightTimesInvDimA 2 - (mumfordAxADivisorRank : ℤ)) := by decide
+
 end MumfordObstruction
 
 end Hodge
@@ -109,3 +127,8 @@ end Hodge
 #print axioms Hodge.MumfordObstruction.mumfordAxADivisorRank_eq
 #print axioms Hodge.MumfordObstruction.mumford_obstruction_gap
 #print axioms Hodge.MumfordObstruction.mumford_not_divisor_generated
+#print axioms Hodge.MumfordObstruction.kunneth_matches_weyl_integral
+#print axioms Hodge.MumfordObstruction.mumford_weyl_gap_eq_2
+#print axioms Hodge.MumfordObstruction.mumford_weyl_exceeds_divisors
+#print axioms Hodge.MumfordObstruction.mumford_h4_matches_h2_weyl
+#print axioms Hodge.MumfordObstruction.weil_vs_mumford_nondivisor_gap
