@@ -19,7 +19,9 @@ def oddDoubleFact : Nat → Nat
   | n + 1 => (2 * n + 1) * oddDoubleFact n
 
 def fujikiK3n (n : Nat) : Nat := oddDoubleFact n
-def fujikiKumn (n : Nat) : Nat := (n + 1) * oddDoubleFact n
+def fujikiKumn : Nat → Nat
+  | 1 => 1
+  | n => (n + 1) * oddDoubleFact n
 
 /-- Dimension of the LLV Lie algebra `so(b_2 + 2)`. -/
 def dimLLV (b2 : Nat) : Nat := (b2 + 2) * (b2 + 1) / 2
@@ -29,7 +31,7 @@ theorem fujiki_K3n_values :
     fujikiK3n 4 = 105 ∧ fujikiK3n 5 = 945 := by decide
 
 theorem fujiki_Kumn_values :
-    fujikiKumn 1 = 2 ∧ fujikiKumn 2 = 9 ∧ fujikiKumn 3 = 60 ∧
+    fujikiKumn 1 = 1 ∧ fujikiKumn 2 = 9 ∧ fujikiKumn 3 = 60 ∧
     fujikiKumn 4 = 525 ∧ fujikiKumn 5 = 5670 := by decide
 
 theorem og6_fujiki_eq_kum3 : (60 : Nat) = fujikiKumn 3 := by rfl
