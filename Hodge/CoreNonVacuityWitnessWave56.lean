@@ -21,7 +21,7 @@ theorem tateHodge0_nonvacuous : Nonempty (PureHodgeStructure.{0, 0} 0) :=
 theorem one_mem_tateHodge0_hodgeClasses :
     ((1 : ℚ) : tateHodge0.V) ∈ PureHodgeStructure.hodgeClasses (k := 0) tateHodge0 := by
   change (1 : ℂ) ∈ (PureHodgeStructure.tate 0).comp 0 0
-  simp only [PureHodgeStructure.tate, and_self, ↓reduceIte]
+  simp only [PureHodgeStructure.tate, and_self]
   exact Submodule.mem_top
 
 /-- Concrete nontrivial witness for `LefschetzModule ℚ 1`: `H^*(ℂℙ^1, ℚ) ≃ ℚ × ℚ`
@@ -70,7 +70,7 @@ noncomputable def cp1Lefschetz : LefschetzModule.{0, 0} ℚ 1 where
         exact Submodule.zero_mem _
       · have hk0 : k + 2 ≠ 0 := by omega
         have hk2 : k + 2 ≠ 2 := by omega
-        rw [if_neg hk0, if_neg hk2] at hx
+        rw [ite_eq_right hk0, ite_eq_right hk2] at hx
         have hx0 : x = 0 := by
           simpa using hx
         subst hx0
@@ -114,25 +114,16 @@ theorem cp1_hard_lefschetz_bijective :
   · intro x y h
     rcases x with ⟨⟨a, b⟩, hx⟩
     rcases y with ⟨⟨c, d⟩, hy⟩
-    have hb : b = 0 := by
-      have hx' : (a, b) ∈ LinearMap.ker (LinearMap.snd ℚ ℚ ℚ) := by
-        simpa [cp1Lefschetz] using hx
-      simpa using LinearMap.mem_ker.mp hx'
-    have hd : d = 0 := by
-      have hy' : (c, d) ∈ LinearMap.ker (LinearMap.snd ℚ ℚ ℚ) := by
-        simpa [cp1Lefschetz] using hy
-      simpa using LinearMap.mem_ker.mp hy'
+    have hb : b = 0 := by exact hx
+    have hd : d = 0 := by exact hy
     have hac : a = c := by
       have hval := congrArg (fun z : cp1Lefschetz.grade 2 => z.1.2) h
-      simpa [cp1Lefschetz, LinearMap.comp_apply] using hval
+      exact hval
     apply Subtype.ext
     exact Prod.ext hac (hb.trans hd.symm)
   · intro y
     rcases y with ⟨⟨a, b⟩, hy⟩
-    have ha : a = 0 := by
-      have hy' : (a, b) ∈ LinearMap.ker (LinearMap.fst ℚ ℚ ℚ) := by
-        simpa [cp1Lefschetz] using hy
-      simpa using LinearMap.mem_ker.mp hy'
+    have ha : a = 0 := by exact hy
     refine ⟨⟨(b, 0), by change (b, (0 : ℚ)) ∈ LinearMap.ker (LinearMap.snd ℚ ℚ ℚ); simp⟩, ?_⟩
     apply Subtype.ext
     exact Prod.ext ha.symm rfl
