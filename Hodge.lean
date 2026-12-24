@@ -26,3 +26,7 @@ import Hodge.OG10BranchingD13Wave40
 import Hodge.OG6BranchingD5Wave41
 import Hodge.K3Hilb34BranchingWave42
 import Hodge.Kum23B4LLVWave46
+import Hodge.CoreNonVacuityWitnessWave56
+import Hodge.LLVWeylDimensionsWave59
+import Hodge.GottscheK3RecurrenceWave62
+import Hodge.CanonicalKumSplitWave65
