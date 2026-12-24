@@ -88,20 +88,20 @@ noncomputable def cp1Lefschetz : LefschetzModule.{0, 0} ℚ 1 where
         rcases x with ⟨a, b⟩
         have ha : a = 0 := by simpa using hx
         subst ha
-        ext <;> simp <;> ring
+        ext <;> simp; ring
       · have hx0 : x = 0 := by
           simpa [h0, h2] using hx
         subst hx0
         simp
   comm_H_L x := by
     rcases x with ⟨a, b⟩
-    ext <;> simp <;> ring
+    ext <;> simp; ring
   comm_H_Λ x := by
     rcases x with ⟨a, b⟩
-    ext <;> simp <;> ring
+    ext <;> simp; ring
   comm_L_Λ x := by
     rcases x with ⟨a, b⟩
-    ext <;> simp <;> ring
+    ext <;> simp
 
 theorem cp1Lefschetz_nonvacuous : Nonempty (LefschetzModule.{0, 0} ℚ 1) :=
   ⟨cp1Lefschetz⟩
