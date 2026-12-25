@@ -1,6 +1,7 @@
 /-
   KummerB4LLVWave16.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3 / SymPy; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Contains:
     - Exact B_4 = so(9) Weyl dimension formula in doubled orthogonal coordinates
     - Verified Wave 13 patch for Kum_5(A) evenLLVTerms & oddSpinLLVTerms (b_* = 9504)

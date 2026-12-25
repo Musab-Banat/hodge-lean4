@@ -1,6 +1,7 @@
 /-
   SoldatenkovR22Wave32.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Reference: Andrey Soldatenkov, arXiv:2612.30938v1 (18 Dec 2026), §4.1 & Theorem 4.6.
   Verifies exact discriminant gluing isotropy and D_20(-1) root counts for the
   primitive embedding R_22 ⊕ A_2(2) ⊂ L_OG10 (where R_22 = D_20(-1) ⊕ U).

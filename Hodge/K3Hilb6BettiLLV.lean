@@ -1,7 +1,8 @@
 /-
   K3Hilb6BettiLLV.lean
   Pure Lean 4.36.0 Core Blueprint (zero Mathlib imports)
-  STATUS: UNCOMPILED
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 
   Formalizes the exact Betti numbers b_i(K3^[6]) (i = 0..24) from Göttsche's formula,
   Poincaré duality, odd-degree vanishing, total Betti sum, Euler characteristic,

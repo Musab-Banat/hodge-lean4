@@ -1,6 +1,7 @@
 /-
   OG6BranchingD5Wave41.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Verifies the exact D_5 -> B_4 -> D_4 (so(10) -> so(8)) Gelfand-Tsetlin branching
   of GKLR eq. (1.5) for O'Grady's 6-fold OG_6:
     H^*(OG_6, Q) ≅ V(3,0,0,0,0) ⊕ V(1,1,1,0,0) ⊕ 135·V(1,0,0,0,0) ⊕ 240·V(0,0,0,0,0)

@@ -1,7 +1,8 @@
 /-!
   K3Hilb5BettiLLV.lean
 
-  STATUS: UNCOMPILED
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Target: Pure Lean 4.36.0 core (zero imports, zero Mathlib)
 
   Exact Nat arithmetic identities for the Hilbert scheme of 5 points on a K3

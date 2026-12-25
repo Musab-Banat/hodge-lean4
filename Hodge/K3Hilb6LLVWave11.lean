@@ -1,7 +1,8 @@
 /-!
 # K3^[6] Exact B₁₂ = so(25) LLV Decomposition & K3^[2] Restriction Check (Wave 11)
 
-Status: **UNCOMPILED** (authored in sandbox without local Lean 4.36.0 / `lake` / `elan`).
+Status: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 Repository target: `hodge-lean4` ONLY (strictly isolated from other problem repositories).
 Axiom discipline: 0 `sorry`, 0 custom `axiom`, 0 `admit`, 0 `unsafe`, 0 `partial`, 0 `implemented_by`,
 and explicit 1:1 `#print axioms` after every theorem.

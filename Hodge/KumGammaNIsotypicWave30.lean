@@ -1,6 +1,7 @@
 /-
   KumGammaNIsotypicWave30.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Reference: Xueqing Wen & Yaoxiong Wen, arXiv:2612.01140v2 (Dec 2026), Proposition 1.4
              (quoting Floccari–Fu, arXiv:2610.31740v2, Corollary 6.4 & Theorem 2.6).
   Verifies for Kum_n (N = n + 1, n = 2..8):

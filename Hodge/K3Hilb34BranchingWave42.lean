@@ -1,6 +1,7 @@
 /-
   K3Hilb34BranchingWave42.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Verifies the exact B_12 -> B_11 (so(25) -> so(23)) LLV h-weight branchings for:
     - K3^[3] (dim 6, chi = 3200):  V(3) ⊕ V(1,1) = 2900 + 300
     - K3^[4] (dim 8, chi = 25650): V(4) ⊕ V(2,1) ⊕ V(2) ⊕ V(0) = 20150 + 5175 + 324 + 1

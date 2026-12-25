@@ -1,6 +1,7 @@
 /-
   Kum7LLVWave17.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3 / SymPy; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Exact B_4 = so(9) LLV decomposition verification for H*(Kum_7(A), Q)
   m = 8, dim_C = 14, dim_R = 28, b_2 = 7, b_* = 105984, chi = 8^3 * sigma_1(8) = 7680
   Clean Lean 4.36.0 Core: 0 placeholder proofs, 0 custom axioms, 0 native_decide.

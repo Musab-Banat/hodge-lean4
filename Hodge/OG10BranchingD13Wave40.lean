@@ -1,6 +1,7 @@
 /-
   OG10BranchingD13Wave40.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Verifies the exact D_13 -> B_12 -> D_12 (so(26) -> so(24)) Gelfand-Tsetlin branching
   of the non-Verbitsky LLV summand V(2*omega_2) (dim 37674) of H^*(OG10, Q) and its
   exact h-weight alignment with the even Betti numbers [1, 24, 300, 2899, 22150, 126156]:

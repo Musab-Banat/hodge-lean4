@@ -2,7 +2,8 @@
   File: Kum23BettiLLV.lean
   Lean version: 4.36.0 (pure core, zero imports, zero Mathlib)
   Date: 2026-12-21
-  STATUS: UNCOMPILED
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 
   Exact Nat and Int arithmetic blueprint for the Betti numbers and
   Looijenga-Lunts-Verbitsky (LLV) decompositions of the generalized

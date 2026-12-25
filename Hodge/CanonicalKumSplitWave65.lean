@@ -1,6 +1,7 @@
 /-
-UNCOMPILED DRAFT (Wave 65 / hotfix Wave 67) — Canonical LLV Splitting of H*(Kum_n, Q) for n ∈ {2, 4, 6}.
-Status: UNCOMPILED on Lean 4.36.0 (pure Lean 4 Core, ZERO Mathlib imports; pending CI run).
+CI-VERIFIED MODULE (Wave 65 / hotfix Wave 67) — Canonical LLV Splitting of H*(Kum_n, Q) for n ∈ {2, 4, 6}.
+Status: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 Source: arXiv:2610.31740 Eq. (2.4) (Oct 2026) and arXiv:1906.03432v4 Eq. (1.4) (Aug 2026):
   For prime N = n + 1, H*(Kum_n, Q) = S_1*(Kum_n) ⊕ S_N*(Kum_n),
   with dim S_1* = B[N] / 16 and dim S_N* = J_4(N) = N^4 - 1 (canonical Hodge classes).

@@ -1,5 +1,6 @@
 /-
-  STATUS: UNCOMPILED
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Blueprint module: K3Hilb4BettiLLV.lean
   Target: Lean 4.36.0 (pure core — zero imports, zero Mathlib)
 

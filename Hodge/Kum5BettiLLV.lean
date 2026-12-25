@@ -1,6 +1,7 @@
 /-!
 # Kum5BettiLLV.lean
-STATUS: UNCOMPILED
+STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 Target toolchain: Lean 4.36.0 (pure core Init only; zero external libraries)
 
 Arithmetic identities for the generalized Kummer 10-fold Kum_5

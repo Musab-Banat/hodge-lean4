@@ -7,7 +7,8 @@ AUDIT NOTE (2026-12-25, CI #57 at 7f60084c45 — CI-VERIFIED, supersedes stale U
 -/
 /-
   FujikiMukaiWave39.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Verifies exact Fujiki constants, LLV Lie algebra dimensions (including Cartan type
   identities B_12, B_4, D_5, D_13), and discriminant group orders |A_L| across all four
   known deformation types of irreducible holomorphic symplectic manifolds:

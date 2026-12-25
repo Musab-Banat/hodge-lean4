@@ -1,14 +1,16 @@
 /-!
 # `OG10BettiLLV.lean`
 
-STATUS: UNCOMPILED
+STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 
 Minimal Lean 4.36.0 core-compatible blueprint formalizing the exact
 degree-by-degree Betti arithmetic and Poincaré symmetry for `OG_10`
 (`V_{(5)} + V_{(2,2)}`), `OG_6`, and `K3^[4]` (`V_{(4)} + V_{(2,1)} + V_{(2)} + V_{(0)}`).
 
 Notes:
-- This module is **uncompiled** and has **not** been type-checked by a Lean
+- This module is **CI-VERIFIED** on Lean 4.36.0 (CI #59 @ 8f60f4573b).
+
   compiler in this session.
 - It uses only Lean 4 core (`Nat`, `List.sum`, `List.reverse`, `List.zipWith`,
   `rfl`, and `decide`) with no external Mathlib lemma imports.

@@ -1,6 +1,7 @@
 /-
   OG6D5LLV.lean
-  STATUS: UNCOMPILED
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 
   Pure Lean 4.36.0 core arithmetic blueprint for O'Grady's 6-dimensional
   hyper-Kähler manifold OG_6 under the Looijenga-Lunts-Verbitsky (LLV)

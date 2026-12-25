@@ -1,6 +1,7 @@
 /-
   Kum23B4LLVWave46.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Verifies the exact B_4 = so(9) LLV decompositions and topological Euler characteristics
   for generalized Kummer manifolds Kum_2 (dim 4) and Kum_3 (dim 6):
     - Kum_2: V(2) ⊕ 80·V(0) ⊕ V(½⁴) = 44 + 80 (even=124) − 16 (odd) = 108 = 3³·σ₁(3)

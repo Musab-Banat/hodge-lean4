@@ -1,6 +1,7 @@
 /-
   Kum4BettiLLV.lean
-  STATUS: UNCOMPILED
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 
   Pure Lean 4.36.0 core blueprint (zero imports, zero Mathlib).
   Degree-by-degree (k = 0..16, length 17) LLV decomposition of the

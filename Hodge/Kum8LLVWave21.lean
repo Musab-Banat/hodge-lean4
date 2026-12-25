@@ -1,6 +1,7 @@
 /-
   Kum8LLVWave21.lean — Pure Lean 4.36.0 (no Mathlib)
-  STATUS: UNCOMPILED (verified symbolically via Python 3 / SymPy 1.13.3; awaiting Lean 4.36.0 CI)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Exact B_4 = so(9) LLV decomposition of H*(Kum_8(A), Q) (m = 9, dim_C = 16, b_2 = 7)
   and exact Dirichlet convolution table for V(0)(Kum_{m-1}) (m = 1..12, GKLR Thm. 1.2(ii)).
   Clean Lean 4.36.0 Core: 0 placeholder proofs, 0 custom axioms, 0 native_decide.

@@ -7,7 +7,8 @@ AUDIT NOTE (2026-12-25, CI #57 at 7f60084c45 — CI-VERIFIED, supersedes stale U
 -/
 /-
   OG10HodgeDiamond.lean
-  STATUS: UNCOMPILED (no lean/lake/elan toolchain installed in sandbox)
+  STATUS: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
   Target: Lean 4.36.0 pure core (no Mathlib imports, 0 sorry, 0 custom axioms).
   Scope note (Red-Team clarification): This module verifies the even Betti numbers
   b_{2k}(OG_10) (2k = 0..20) and the exact degree-by-degree LLV branching

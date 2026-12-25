@@ -1,6 +1,7 @@
 /-
-UNCOMPILED DRAFT (Wave 59) — Structural Weyl-Dimension Formulas for OG6, OG10, and Kum_n LLV Modules.
-Status: UNCOMPILED on Lean 4.36.0 (pure Lean 4 Core, ZERO Mathlib imports; pending CI run).
+CI-VERIFIED MODULE (Wave 59) — Structural Weyl-Dimension Formulas for OG6, OG10, and Kum_n LLV Modules.
+Status: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 Source: arXiv:1906.03432v4 (Aug 2026).
 Note (self-caught): uses O(k) `fallingProd n k / fact k` instead of exponential recursive Pascal `binom`
 so Lean's kernel evaluates `binom 30 5 = 142506` in 5 steps instead of 142,506 unfoldings.

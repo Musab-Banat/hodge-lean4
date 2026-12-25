@@ -1,6 +1,7 @@
 /-
-UNCOMPILED DRAFT (Wave 62) — Göttsche Divisor-Sum Recurrence for K3^[0..6] Total Betti Numbers.
-Status: UNCOMPILED on Lean 4.36.0 (pure Lean 4 Core, ZERO Mathlib imports; pending CI run).
+CI-VERIFIED MODULE (Wave 62) — Göttsche Divisor-Sum Recurrence for K3^[0..6] Total Betti Numbers.
+Status: CI-VERIFIED on Lean 4.36.0 (CI #59 @ 8f60f4573b; standard axioms only).
+
 Source: arXiv:1906.03432v4 Eq. (1.3) (Aug 2026) — log-derivative of prod_{m>=1} (1 - q^m)^(-24):
   n * a_n = 24 * sum_{k=1..n} sigma_1(k) * a_{n-k},   a_0 = 1.
 All values are computed structurally from `sigma1` and the recurrence (no copied constants).
