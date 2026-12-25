@@ -32,3 +32,4 @@ import Hodge.GottscheK3RecurrenceWave62
 import Hodge.CanonicalKumSplitWave65
 import Hodge.SoldatenkovD12Glue
 import Hodge.CMCayleyTransfer
+import Hodge.KumRegularRepTransfer
