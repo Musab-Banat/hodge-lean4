@@ -30,3 +30,5 @@ import Hodge.CoreNonVacuityWitnessWave56
 import Hodge.LLVWeylDimensionsWave59
 import Hodge.GottscheK3RecurrenceWave62
 import Hodge.CanonicalKumSplitWave65
+import Hodge.SoldatenkovD12Glue
+import Hodge.CMCayleyTransfer
