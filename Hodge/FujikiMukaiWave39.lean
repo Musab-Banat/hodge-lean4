@@ -1,3 +1,10 @@
+/-!
+AUDIT NOTE (2026-12-25, CI #57 at 7f60084c45 — CI-VERIFIED, supersedes stale UNCOMPILED header below):
+- `fujikiKumn 1 = 1` is verified in CI #57 (for Kum_1 ≃ K3, C_{K3}(1) = 1).
+- Distinction: always separate the full Fujiki constant `C_X(1)` from the reduced constant
+  `c_X = C_X(1) / (2n-1)!!` (the formula `(n+1)(2n-1)!!` gives 2 at n=1, whereas C_{K3}(1) = 1).
+- Scope: finite arithmetic/combinatorial identities only; does NOT prove the Hodge conjecture.
+-/
 /-
   FujikiMukaiWave39.lean — Pure Lean 4.36.0 (no Mathlib)
   STATUS: UNCOMPILED (verified symbolically via Python 3; awaiting Lean 4.36.0 CI)

@@ -1,3 +1,10 @@
+/-!
+AUDIT NOTE (2026-12-25, CI #57 at 7f60084c45 — CI-VERIFIED, supersedes stale UNCOMPILED header below):
+- Citations: credit **Laza–Saccà–Voisin (2017)** for the geometric hyper-Kähler compactification
+  of OG10, and **de Cataldo–Rapagnetta–Saccà (2019/2021, arXiv:1905.03217)** for computing the
+  Hodge numbers of OG10 via Ngô strings.
+- Scope: finite Hodge-diamond arithmetic identities only; does NOT prove the Hodge conjecture.
+-/
 /-
   OG10HodgeDiamond.lean
   STATUS: UNCOMPILED (no lean/lake/elan toolchain installed in sandbox)

@@ -60,7 +60,7 @@ def strip_lean_comments(src: str) -> str:
     return "".join(out)
 
 FORBIDDEN_RE = re.compile(
-    r"\b(?:sorry|admit|sorryAx|native_decide|ofReduceBool|trustCompiler)\b"
+    r"\b(?:sorry|admit|sorryAx|native_decide|bv_decide|ofReduceBool|trustCompiler|unsafe|partial|implemented_by)\b"
     r"|^\s*(?:private\s+|protected\s+)?axiom\b"
     r"|_native\.",
     re.MULTILINE,
@@ -93,7 +93,7 @@ fname = sys.argv[1]
 text = sys.argv[2]
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-FORBIDDEN_RE = re.compile(r"(?:sorryAx|ofReduceBool|trustCompiler|native_decide|_native\.|\.ax_)")
+FORBIDDEN_RE = re.compile(r"(?:sorryAx|ofReduceBool|trustCompiler|native_decide|bv_decide|unsafe|partial|implemented_by|_native\.|\.ax_)")
 
 # Normalize multiline `#print axioms` lists.
 norm = []
