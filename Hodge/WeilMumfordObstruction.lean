@@ -1,3 +1,8 @@
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic
+
 /-!
 AUDIT NOTE (2026-12-25, CI #57 at 7f60084c45 — CI-VERIFIED):
 - Terminology separation: strictly distinguish **Hermann Weyl** (Weyl representations and
@@ -5,10 +10,6 @@ AUDIT NOTE (2026-12-25, CI #57 at 7f60084c45 — CI-VERIFIED):
 - Scope: the dimension gap = 2 verified here is solely a representation-theoretic obstruction;
   it does NOT construct a Shimura family nor solve the Hodge conjecture for fourfolds.
 -/
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic
 
 namespace Hodge
 
